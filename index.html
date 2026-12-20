@@ -11,84 +11,95 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #f6f9fc;
       --surface: #ffffff;
-      --soft: #eef6fb;
-      --primary: #0ea5e9;
-      --primary-dark: #0369a1;
-      --mint: #10b981;
+      --soft: #eaf4fc;
+      --primary: #0284c7;
+      --primary-dark: #075985;
+      --mint: #059669;
+      --amber: #d97706;
       --text: #0f172a;
       --muted: #475569;
       --border: #e2e8f0;
-      --radius: 22px;
-      --shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
+      --radius: 20px;
+      --shadow: 0 14px 32px rgba(15, 23, 42, 0.06);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
     html { scroll-behavior: smooth; }
     body {
-      background: linear-gradient(180deg, #f0f9ff 0%, var(--bg) 35%, #ffffff 100%);
+      background: linear-gradient(180deg, #e8f4fd 0%, var(--bg) 32%, #ffffff 100%);
       color: var(--text);
       line-height: 1.75;
-      padding-bottom: 5.5rem;
+      padding-bottom: 6rem;
     }
     .container { max-width: 1140px; margin: 0 auto; padding: 0 1.25rem; }
 
     /* Header */
     header {
       position: sticky; top: 0; z-index: 100;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
     .nav { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 0; gap: 1rem; flex-wrap: wrap; }
-    .brand { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--text); }
+    .brand { display: flex; align-items: center; gap: 0.8rem; text-decoration: none; color: var(--text); }
+    .brand-logo { width: 48px; height: 48px; flex-shrink: 0; display: block; }
     .brand-text strong { font-size: 1.35rem; font-weight: 900; color: var(--primary-dark); display: block; line-height: 1.1; }
-    .brand-text small { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+    .brand-text small { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
 
-    .nav-links { display: flex; gap: 1.35rem; align-items: center; }
-    .nav-links a { text-decoration: none; color: var(--muted); font-weight: 700; font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 1.4rem; align-items: center; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-weight: 700; font-size: 0.95rem; transition: color 0.2s; }
     .nav-links a:hover { color: var(--primary-dark); }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-      padding: 0.8rem 1.45rem; border-radius: 14px; font-weight: 800; text-decoration: none;
+      padding: 0.82rem 1.45rem; border-radius: 14px; font-weight: 800; text-decoration: none;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     .btn:hover { transform: translateY(-2px); }
-    .btn-primary { background: var(--primary-dark); color: #fff; box-shadow: 0 8px 20px rgba(3, 105, 161, 0.18); }
-    .btn-wa { background: var(--mint); color: #fff; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.2); }
+    .btn-primary { background: var(--primary-dark); color: #fff; box-shadow: 0 8px 20px rgba(7, 89, 133, 0.18); }
+    .btn-wa { background: var(--mint); color: #fff; box-shadow: 0 8px 20px rgba(5, 150, 105, 0.2); }
     .btn-light { background: var(--surface); color: var(--primary-dark); border: 1.5px solid var(--border); }
 
     /* Hero */
     .hero {
       display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 2rem; align-items: center;
-      padding: 3.5rem 0 2.5rem;
+      padding: 3.5rem 0 2.25rem;
     }
     .tag {
-      display: inline-flex; align-items: center; gap: 0.4rem;
-      background: #e0f2fe; color: var(--primary-dark);
-      padding: 0.35rem 0.95rem; border-radius: 999px; font-size: 0.85rem; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: #dff2fe; color: var(--primary-dark);
+      padding: 0.35rem 1rem; border-radius: 999px; font-size: 0.85rem; font-weight: 800;
       margin-bottom: 1rem;
     }
-    .hero h1 { font-size: clamp(2.1rem, 4.2vw, 3.1rem); font-weight: 900; line-height: 1.22; margin-bottom: 1rem; }
+    .hero h1 { font-size: clamp(2.15rem, 4.2vw, 3.15rem); font-weight: 900; line-height: 1.2; margin-bottom: 1rem; }
     .hero h1 span { color: var(--primary); }
-    .hero p { color: var(--muted); font-size: 1.06rem; margin-bottom: 1.75rem; max-width: 600px; }
+    .hero p { color: var(--muted); font-size: 1.06rem; margin-bottom: 1.75rem; max-width: 610px; }
     .cta-row { display: flex; flex-wrap: wrap; gap: 0.85rem; }
 
     .hero-box {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
       padding: 1.85rem; box-shadow: var(--shadow);
     }
-    .hero-box h2 { font-size: 1.2rem; font-weight: 900; color: var(--primary-dark); margin-bottom: 0.35rem; }
-    .hero-box p { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.25rem; }
+    .hero-box h2 { font-size: 1.2rem; font-weight: 900; color: var(--primary-dark); margin-bottom: 0.3rem; }
+    .hero-box p { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.2rem; }
     .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
-    .stat { background: var(--soft); border: 1px solid #dbeafe; border-radius: 16px; padding: 1rem; }
-    .stat strong { display: block; font-size: 1.25rem; color: var(--primary-dark); font-weight: 900; }
+    .stat { background: var(--soft); border: 1px solid #cde4f7; border-radius: 16px; padding: 1rem; }
+    .stat strong { display: block; font-size: 1.22rem; color: var(--primary-dark); font-weight: 900; }
     .stat span { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
 
+    /* Trust Strip */
+    .trust-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.9rem;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.15rem 1.35rem; box-shadow: var(--shadow); margin-top: 0.75rem;
+    }
+    .trust-item { display: flex; align-items: center; gap: 0.65rem; font-weight: 700; color: var(--text); font-size: 0.93rem; }
+    .trust-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--mint); flex-shrink: 0; }
+
     /* Sections */
-    section { padding: 3.25rem 0 0; }
-    .head { text-align: center; max-width: 640px; margin: 0 auto 2.25rem; }
+    section { padding: 3.4rem 0 0; }
+    .head { text-align: center; max-width: 650px; margin: 0 auto 2.25rem; }
     .head h2 { font-size: 2rem; font-weight: 900; color: var(--text); }
     .head p { color: var(--muted); }
 
@@ -96,38 +107,41 @@
     .packages { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.35rem; }
     .pkg {
       background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius);
-      padding: 1.85rem 1.6rem; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between;
+      padding: 1.85rem 1.65rem; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between;
     }
     .pkg.featured { border-color: var(--primary); background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 55%); }
     .pkg-badge {
-      display: inline-block; background: #fef3c7; color: #92400e;
+      display: inline-block; background: #fef3c7; color: var(--amber);
       font-size: 0.78rem; font-weight: 800; padding: 0.25rem 0.75rem; border-radius: 999px; margin-bottom: 0.75rem;
     }
-    .pkg h3 { font-size: 1.25rem; font-weight: 900; color: var(--text); margin-bottom: 0.5rem; }
-    .price { font-size: 1.85rem; font-weight: 900; color: var(--primary-dark); margin: 0.4rem 0 1rem; }
-    .price small { font-size: 0.9rem; font-weight: 700; color: var(--muted); }
+    .pkg h3 { font-size: 1.25rem; font-weight: 900; color: var(--text); margin-bottom: 0.45rem; }
+    .price { font-size: 1.9rem; font-weight: 900; color: var(--primary-dark); margin: 0.35rem 0 1rem; }
+    .price small { font-size: 0.92rem; font-weight: 700; color: var(--muted); }
     .pkg ul { list-style: none; color: var(--muted); font-size: 0.93rem; margin-bottom: 1.5rem; }
-    .pkg li { padding: 0.35rem 0; border-bottom: 1px dashed var(--border); }
+    .pkg li { padding: 0.42rem 0; border-bottom: 1px dashed var(--border); }
     .pkg li:last-child { border-bottom: none; }
 
-    /* Services */
+    /* Services (Clean visual headers without mismatched stock photos) */
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(295px, 1fr)); gap: 1.35rem; }
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      overflow: hidden; box-shadow: var(--shadow);
+      padding: 1.6rem; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 0.75rem;
     }
-    .card img { width: 100%; height: 200px; object-fit: cover; display: block; }
-    .card-body { padding: 1.35rem 1.45rem; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+    .icon-box {
+      width: 48px; height: 48px; border-radius: 14px; background: var(--soft); color: var(--primary-dark);
+      display: grid; place-items: center; font-size: 1.35rem; flex-shrink: 0;
+    }
     .pill {
-      display: inline-block; background: var(--soft); color: var(--primary-dark);
-      font-size: 0.76rem; font-weight: 800; padding: 0.2rem 0.7rem; border-radius: 999px; margin-bottom: 0.5rem;
+      background: #e0f2fe; color: var(--primary-dark);
+      font-size: 0.78rem; font-weight: 800; padding: 0.25rem 0.75rem; border-radius: 999px;
     }
-    .card h3 { font-size: 1.15rem; font-weight: 900; margin-bottom: 0.35rem; }
-    .card p { color: var(--muted); font-size: 0.92rem; }
+    .card h3 { font-size: 1.18rem; font-weight: 900; color: var(--text); }
+    .card p { color: var(--muted); font-size: 0.93rem; }
 
     /* Features */
     .features {
-      margin-top: 3.25rem; background: var(--surface); border: 1px solid var(--border);
+      margin-top: 3.4rem; background: var(--surface); border: 1px solid var(--border);
       border-radius: 26px; padding: 2.5rem 1.75rem; box-shadow: var(--shadow);
     }
     .f-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.1rem; }
@@ -151,10 +165,10 @@
     }
 
     footer {
-      margin-top: 3.25rem; background: var(--surface); border-top: 1px solid var(--border);
-      text-align: center; padding: 2rem 0; color: var(--muted); font-size: 0.92rem;
+      margin-top: 3.4rem; background: var(--surface); border-top: 1px solid var(--border);
+      text-align: center; padding: 2.1rem 0; color: var(--muted); font-size: 0.92rem;
     }
-    .footer-logo { display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; font-weight: 900; color: var(--primary-dark); }
+    .footer-brand { display: inline-flex; align-items: center; gap: 0.6rem; margin-bottom: 0.55rem; font-weight: 900; color: var(--primary-dark); }
 
     @media (max-width: 900px) {
       .hero { grid-template-columns: 1fr; padding-top: 2.25rem; }
@@ -165,12 +179,18 @@
 <body>
   <header>
     <div class="container nav">
-      <a href="#" class="brand" aria-label="شعار مؤسسة أول قمة">
-        <svg width="46" height="46" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect width="48" height="48" rx="14" fill="#E0F2FE"/>
-          <path d="M9 34L21 15L29 27L33 21L40 34H9Z" fill="#0369A1"/>
-          <path d="M21 15L25.5 22L21 25L17 22L21 15Z" fill="#38BDF8"/>
-          <circle cx="35" cy="13" r="4" fill="#10B981"/>
+      <a href="#" class="brand" aria-label="مؤسسة أول قمة">
+        <svg class="brand-logo" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="شعار أول قمة">
+          <defs>
+            <linearGradient id="peakGrad" x1="10" y1="44" x2="46" y2="12" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#075985"/>
+              <stop offset="100%" stop-color="#0284C7"/>
+            </linearGradient>
+          </defs>
+          <rect width="56" height="56" rx="16" fill="#E0F2FE"/>
+          <path d="M9 42L24.5 16L33.5 31L39 23L47 42H9Z" fill="url(#peakGrad)"/>
+          <path d="M24.5 16L29.8 25L24.5 28.5L19.5 25L24.5 16Z" fill="#BAE6FD"/>
+          <circle cx="42" cy="14" r="5" fill="#059669"/>
         </svg>
         <div class="brand-text">
           <strong>أول قمة</strong>
@@ -211,6 +231,13 @@
         </div>
       </aside>
     </section>
+
+    <div class="trust-strip" aria-label="مزايا سريعة">
+      <div class="trust-item"><span class="trust-dot"></span><span>تسعير واضح بدون رسوم مخفية</span></div>
+      <div class="trust-item"><span class="trust-dot"></span><span>مواد تعقيم معتمدة وآمنة</span></div>
+      <div class="trust-item"><span class="trust-dot"></span><span>أجهزة بخار ومضخات حديثة</span></div>
+      <div class="trust-item"><span class="trust-dot"></span><span>تأكيد فوري عبر 0581459127</span></div>
+    </div>
 
     <section id="packages">
       <div class="head">
@@ -271,57 +298,57 @@
 
       <div class="grid">
         <article class="card">
-          <img loading="lazy" src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=600&q=80" alt="تنظيف شقق ومنازل">
-          <div class="card-body">
+          <div class="card-top">
+            <div class="icon-box" aria-hidden="true">🏢</div>
             <span class="pill">350 ريال</span>
-            <h3>تنظيف شقق ومنازل</h3>
-            <p>تنظيف شامل وعميق للغرف، الصالات، والأرضيات مع تعقيم كامل.</p>
           </div>
+          <h3>تنظيف شقق ومنازل</h3>
+          <p>تنظيف شامل وعميق للغرف، الصالات، والأرضيات مع تعقيم كامل.</p>
         </article>
 
         <article class="card">
-          <img loading="lazy" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80" alt="تنظيف الفلل والقصور">
-          <div class="card-body">
+          <div class="card-top">
+            <div class="icon-box" aria-hidden="true">🏰</div>
             <span class="pill">يبدأ من 800 ريال</span>
-            <h3>تنظيف الفلل والقصور</h3>
-            <p>تنظيف متكامل يشمل الواجهات، المطابخ، الحمامات، والأحواش.</p>
           </div>
+          <h3>تنظيف الفلل والقصور</h3>
+          <p>تنظيف متكامل يشمل الواجهات، المطابخ، الحمامات، والأحواش.</p>
         </article>
 
         <article class="card">
-          <img loading="lazy" src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=600&q=80" alt="تنظيف طقم الكنب والمجالس">
-          <div class="card-body">
+          <div class="card-top">
+            <div class="icon-box" aria-hidden="true">🛋️</div>
             <span class="pill">150 ريال</span>
-            <h3>تنظيف طقم الكنب والمجالس</h3>
-            <p>غسيل وتعقيم الكنب والمجالس بالبخار لإزالة أصعب البقع والروائح.</p>
           </div>
+          <h3>تنظيف طقم الكنب والمجالس</h3>
+          <p>غسيل وتعقيم الكنب والمجالس بالبخار لإزالة أصعب البقع والروائح.</p>
         </article>
 
         <article class="card">
-          <img loading="lazy" src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=600&q=80" alt="تنظيف وتعقيم الستائر">
-          <div class="card-body">
+          <div class="card-top">
+            <div class="icon-box" aria-hidden="true">🪟</div>
             <span class="pill">في مكانها</span>
-            <h3>تنظيف وتعقيم الستائر</h3>
-            <p>تنظيف الستائر بالبخار دون فك أو إعادة تركيب مع الحفاظ على القماش.</p>
           </div>
+          <h3>تنظيف وتعقيم الستائر</h3>
+          <p>تنظيف الستائر بالبخار دون فك أو إعادة تركيب مع الحفاظ على القماش.</p>
         </article>
 
         <article class="card">
-          <img loading="lazy" src="https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=600&q=80" alt="غسيل سجاد وموكيت">
-          <div class="card-body">
+          <div class="card-top">
+            <div class="icon-box" aria-hidden="true">🧹</div>
             <span class="pill">تعطير</span>
-            <h3>غسيل سجاد وموكيت</h3>
-            <p>تنظيف عميق للسجاد والموكيت وإزالة الأتربة والفطريات مع التعقيم.</p>
           </div>
+          <h3>غسيل سجاد وموكيت</h3>
+          <p>تنظيف عميق للسجاد والموكيت وإزالة الأتربة والفطريات مع التعقيم.</p>
         </article>
 
         <article class="card">
-          <img loading="lazy" src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=600&q=80" alt="تنظيف وتعقيم الخزانات">
-          <div class="card-body">
+          <div class="card-top">
+            <div class="icon-box" aria-hidden="true">💧</div>
             <span class="pill">تطهير</span>
-            <h3>تنظيف وتعقيم الخزانات</h3>
-            <p>غسيل وتطهير الخزانات الأرضية والعلوية بمواد معتمدة لمياه نقية.</p>
           </div>
+          <h3>تنظيف وتعقيم الخزانات</h3>
+          <p>غسيل وتطهير الخزانات الأرضية والعلوية بمواد معتمدة لمياه نقية.</p>
         </article>
       </div>
     </section>
@@ -359,11 +386,11 @@
 
   <footer>
     <div class="container">
-      <div class="footer-logo">
-        <svg width="26" height="26" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect width="48" height="48" rx="14" fill="#E0F2FE"/>
-          <path d="M9 34L21 15L29 27L33 21L40 34H9Z" fill="#0369A1"/>
-          <circle cx="35" cy="13" r="4" fill="#10B981"/>
+      <div class="footer-brand">
+        <svg width="28" height="28" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="شعار أول قمة">
+          <rect width="56" height="56" rx="16" fill="#E0F2FE"/>
+          <path d="M9 42L24.5 16L33.5 31L39 23L47 42H9Z" fill="#075985"/>
+          <circle cx="42" cy="14" r="5" fill="#059669"/>
         </svg>
         <span>مؤسسة أول قمة</span>
       </div>
